@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ardinhoo - Fire Arms Esport Player</title>
+
+<style>
+
+/* ===========================================================
+   🌌 LOADING SCREEN CYBERPUNK BLUE
+   =========================================================== */
+#loading {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #000a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+.loader {
+    width: 80px;
+    height: 80px;
+    border: 5px solid #003cff;
+    border-top: 5px solid transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    box-shadow: 0 0 25px #0077ff;
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ===========================================================
+   🌌 GLOBAL DARK-BLUE NEON THEME
+   =========================================================== */
+body {
+    margin: 0;
+    font-family: Poppins, sans-serif;
+    background: radial-gradient(circle at top, #021027, #000814 80%);
+    color: #dcecff;
+    overflow-x: hidden;
+}
+
+/* ===========================================================
+   🌟 HEADER HOLOGRAM GLOW
+   =========================================================== */
+header {
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(180deg, #002766, #001433);
+    box-shadow: 0 0 35px #0066ff;
+    border-bottom: 2px solid #007bff;
+}
+
+.glow-text {
+    font-size: 55px;
+    font-weight: 800;
+    color: #66baff;
+    text-shadow:
+        0 0 10px #009dff,
+        0 0 30px #00baff,
+        0 0 60px #0077ff;
+    animation: holoGlow 3s infinite alternate;
+}
+
+@keyframes holoGlow {
+    0% { opacity: 0.8; text-shadow: 0 0 10px #00aaff; }
+    100% { opacity: 1; text-shadow: 0 0 60px #00ccff; }
+}
+
+.subtext {
+    font-size: 20px;
+    opacity: 0.8;
+    margin-top: -10px;
+}
+
+/* ===========================================================
+   ⭐ HOLOGRAM PROFILE IMAGE
+   =========================================================== */
+.profile-img {
+    width: 180px;
+    height: 180px;
+    display: block;
+    margin: auto;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #0084ff;
+    box-shadow:
+        0 0 20px #009dff,
+        0 0 40px #0066ff,
+        inset 0 0 15px #0033aa;
+    animation: float 3s infinite ease-in-out;
+}
+
+/* Float animation */
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0); }
+}
+
+/* ===========================================================
+   📦 MAIN CONTAINER
+   =========================================================== */
+.container {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* ===========================================================
+   🎯 TITLES – NEON STRIPE
+   =========================================================== */
+h2 {
+    font-size: 28px;
+    color: #72c2ff;
+    border-left: 5px solid #00aaff;
+    padding-left: 12px;
+    text-shadow: 0 0 12px #009dff;
+}
+
+/* ===========================================================
+   📊 STATS + DATA DIRI
+   =========================================================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+td {
+    padding: 10px;
+    border-bottom: 1px solid #062040;
+}
+
+/* ===========================================================
+   🖼️ GALERI – NEON BLUE GLOW
+   =========================================================== */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+    gap: 18px;
+}
+.gallery img {
+    width: 100%;
+    border-radius: 10px;
+    border: 2px solid #0077ff;
+    box-shadow: 0 0 25px #0046d0;
+    transition: 0.3s;
+}
+.gallery img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 40px #00bfff;
+}
+
+/* ===========================================================
+   📈 STATS GRAPH – NEON BAR
+   =========================================================== */
+.bar {
+    height: 22px;
+    background: #001a33;
+    border-radius: 12px;
+    margin: 6px 0;
+    box-shadow: inset 0 0 15px #003b80;
+}
+.bar-inner {
+    height: 100%;
+    background: linear-gradient(90deg,#0066ff,#00ccff);
+    border-radius: 12px;
+    box-shadow: 0 0 18px #00b5ff;
+}
+
+/* ===========================================================
+   💙 NEON BUTTON INTERACTIVE
+   =========================================================== */
+.button-neon {
+    display: inline-block;
+    padding: 12px 22px;
+    margin: 10px 0;
+    color: #ffffff;
+    border: 2px solid #008cff;
+    border-radius: 8px;
+    font-size: 18px;
+    transition: 0.3s;
+    text-shadow: 0 0 8px #00ccff;
+    box-shadow: 0 0 15px #0066ff;
+}
+.button-neon:hover {
+    background: #008cff;
+    box-shadow:
+        0 0 25px #00ccff,
+        0 0 45px #0077ff;
+    transform: scale(1.05);
+}
+
+/* ===========================================================
+   🌀 CYBERPUNK BORDER ANIMATED
+   =========================================================== */
+.cyber-border {
+    border: 3px solid;
+    border-image: linear-gradient(45deg,#00bfff,#0066ff,#00ccff) 1;
+    animation: borderMove 5s linear infinite;
+}
+
+@keyframes borderMove {
+    0% { border-image-slice: 1; }
+    50% { border-image-slice: 2; }
+    100% { border-image-slice: 1; }
+}
+
+/* ===========================================================
+   🔻 FOOTER
+   =========================================================== */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #7fcaff;
+    margin-top: 50px;
+    background: #00162e;
+    box-shadow: 0 0 20px #003b7a;
+}
+
+/* ===========================================================
+   📱 RESPONSIVE
+   =========================================================== */
+@media (max-width: 600px) {
+    .glow-text { font-size: 40px; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ===========================================================
+     LOADING SCREEN
+     =========================================================== -->
+<div id="loading"><div class="loader"></div></div>
+
+<script>
+window.onload = function() {
+    setTimeout(() => {
+        document.getElementById("loading").style.display = "none";
+    }, 1000);
+};
+</script>
+
+<!-- ===========================================================
+     MUSIC PLAYER (ISI SENDIRI LINK MP3)
+     =========================================================== -->
+    <audio controls>
+        <source src="lagu percobaan 2.mp3" type="audio/mpeg">"
+    </audio>
+     
+
+<button onclick="document.getElementById('bgm').play()">
+  Play Music
+</button>
+
+
+<!-- ===========================================================
+     HEADER
+     =========================================================== -->
+<header class="cyber-border">
+    <div class="glow-text">ARDINHOO</div>
+    <div class="subtext">PUBG Mobile Fire Arms Esports Player</div>
+</header>
+
+<div class="container">
+
+    <!-- PROFILE IMAGE HOLOGRAM -->
+    <img src="d2216d88-60ad-4d54-bb3d-db3570b9d2db.png" class="profile-img">
+
+    <!-- DATA DIRI -->
+    <section>
+        <h2>Data Diri</h2>
+        <table>
+            <tr><td>Nama</td><td>: Muhammad Ardi Febriadi</td></tr>
+            <tr><td>Nickname PUBG</td><td>: Ardinhoo</td></tr>
+            <tr><td>Clan</td><td>: Fire Arms</td></tr>
+            <tr><td>Role</td><td>: Rusher </td></tr>
+            <tr><td>Device</td><td>: iphone 15 promax</td></tr>
+        </table>
+    </section>
+
+    <!-- BUTTON -->
+    <a class="button-neon">Ikuti Tiktok</a>
+    <a class="button-neon">Ikuti Instagram</a>
+
+    <!-- GALERI -->
+    <section>
+        <h2>Galeri</h2>
+        <div class="gallery">
+            <img src="d2216d88-60ad-4d54-bb3d-db3570b9d2db.png">
+            <img src="37bdeff2-f45b-4a08-9803-f1be7905f822.png">
+            <img src="854a5331-6f34-40df-9b70-1f7a233af1ba.png">
+            <img src="b66eb061-cb94-4cae-8ed2-6e3e1d8c15f8.png">
+        </div>
+    </section>
+
+    <!-- STATISTIK -->
+    <section>
+        <h2>Statistik</h2>
+        <p>Damage</p>
+        <div class="bar"><div class="bar-inner" style="width:90%"></div></div>
+
+        <p>KD</p>
+        <div class="bar"><div class="bar-inner" style="width:80%"></div></div>
+
+        <p>Akurasi</p>
+        <div class="bar"><div class="bar-inner" style="width:75%"></div></div>
+
+        <p>Survival</p>
+        <div class="bar"><div class="bar-inner" style="width:85%"></div></div>
+    <!-- Contact / Footer -->
+<footer id="contact" class="mt-10 border-t border-slate-700 py-10">
+<div class="max-w-6xl mx-auto px-6 md:px-12 grid md:grid-cols-3 gap-6 items-start">
+<div>
+<h3 class="text-xl font-bold">Ardinhoo</h3>
+<p class="text-slate-300 mt-2">PUBG Mobile • Rusher • Ardinhoo</p>
+</div>
+
+
+<div>
+<h4 class="font-semibold">Sosial Media</h4>
+<ul class="mt-3 text-slate-300">
+<li class="mt-1"><i class="fa-brands fa-instagram"></i> Instagram: @ardfbriadi</li>
+<li class="mt-1"><i class="fa-brands fa-tiktok"></i> <a href="https://www.tiktok.com/@onyxxjoki" target="_blank" class="underline hover:text-white">TikTok: @ardinhoo.gg</a></li>
+</ul>
+</div>
+
+
+<div>
+<h4 class="font-semibold">Quick Contact</h4>
+<p class="text-slate-300 mt-2">ID PUBG: <span class="font-medium">535518853</span></p>
+<p class="text-slate-300 mt-2">Email: <span class="font-medium">ardifebriadi43@gmail.com</span></p>
+</div>
+</div>
+
+
+<div class="max-w-6xl mx-auto px-6 md:px-12 text-center text-slate-400 mt-8">&copy; 2025 Ardinhoo • All rights reserved</div>
+</footer>
+
+
+<script>
+// Mobile nav
+const btn = document.getElementById('btn-menu');
+const mobile = document.getElementById('mobileNav');
+btn?.addEventListener('click', ()=>{
+mobile.classList.toggle('hidden');
+});
+
+
+// Small effect: prefers-reduced-motion respect
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+document.documentElement.style.scrollBehavior = 'auto';
+}    
+    </section>
+
+</div>
+
+<footer>
+    © 2025 Ardinhoo | Neon Cyber-Esports Website
+</footer>
+
+</body>
+</html>
+
